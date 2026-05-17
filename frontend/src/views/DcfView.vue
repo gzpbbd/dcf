@@ -1,45 +1,32 @@
 <template>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
-    <!-- Page Title -->
-    <div class="mb-8">
-      <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">DCF 自由折现现金流计算</h1>
-      <p class="mt-1 text-sm text-gray-500">
-        基于自由现金流增长模型，计算企业内在价值的折现总值
-      </p>
-    </div>
-
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
 
       <!-- ── 左侧：输入面板 ── -->
       <div class="lg:col-span-2">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-          <h2 class="text-base font-semibold text-gray-800 mb-5">输入参数</h2>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
 
-          <div class="space-y-5">
+          <!-- 移动端 2列 / 桌面端 1列 -->
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-3">
 
-            <!-- 首期自由现金流 -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">
-                首期自由现金流
-                <span class="text-gray-400 font-normal">（元）</span>
+            <!-- 首期自由现金流：移动端占满2列 -->
+            <div class="col-span-2 lg:col-span-1">
+              <label class="block text-xs font-medium text-slate-600 mb-1">
+                首期自由现金流<span class="text-slate-400 font-normal ml-1">元</span>
               </label>
               <input
                 v-model.number="inputs.initialFCF"
                 type="number"
                 step="any"
-                class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-white"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 bg-slate-50 focus:outline-none focus:border-indigo-400 focus:bg-white transition-all"
               />
-              <p v-if="inputs.initialFCF" class="mt-1 text-xs text-gray-400">
-                {{ formatCurrency(inputs.initialFCF) }}
-              </p>
             </div>
 
             <!-- 高增长年数 -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">
-                高增长阶段年数
-                <span class="text-gray-400 font-normal">（年）</span>
+              <label class="block text-xs font-medium text-slate-600 mb-1">
+                高增长年数<span class="text-slate-400 font-normal ml-1">年</span>
               </label>
               <input
                 v-model.number="inputs.growthYears"
@@ -47,162 +34,170 @@
                 min="1"
                 max="50"
                 step="1"
-                class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-white"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 bg-slate-50 focus:outline-none focus:border-indigo-400 focus:bg-white transition-all"
               />
             </div>
 
             <!-- 高增长阶段增长率 -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">
-                高增长阶段增长率
-                <span class="text-gray-400 font-normal">（%/年）</span>
+              <label class="block text-xs font-medium text-slate-600 mb-1">
+                高增长增长率<span class="text-slate-400 font-normal ml-1">%/年</span>
               </label>
               <div class="relative">
                 <input
                   v-model.number="inputs.growthRate"
                   type="number"
                   step="0.01"
-                  class="w-full border border-gray-300 rounded-xl px-3 pr-8 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-white"
+                  class="w-full border border-slate-300 rounded-lg px-3 pr-7 py-2 text-sm text-slate-900 bg-slate-50 focus:outline-none focus:border-indigo-400 focus:bg-white transition-all"
                 />
-                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">%</span>
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">%</span>
               </div>
             </div>
 
             <!-- 永续增长率 -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">
-                永续增长率
-                <span class="text-gray-400 font-normal">（%/年）</span>
+              <label class="block text-xs font-medium text-slate-600 mb-1">
+                永续增长率<span class="text-slate-400 font-normal ml-1">%/年</span>
               </label>
               <div class="relative">
                 <input
                   v-model.number="inputs.perpetualGrowthRate"
                   type="number"
                   step="0.01"
-                  class="w-full border border-gray-300 rounded-xl px-3 pr-8 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-white"
+                  class="w-full border border-slate-300 rounded-lg px-3 pr-7 py-2 text-sm text-slate-900 bg-slate-50 focus:outline-none focus:border-indigo-400 focus:bg-white transition-all"
                 />
-                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">%</span>
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">%</span>
               </div>
-              <p class="mt-1 text-xs text-gray-400">通常取 GDP 增速或通胀率，需低于折现率</p>
             </div>
 
             <!-- 折现率 -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">
-                折现率（WACC）
-                <span class="text-gray-400 font-normal">（%）</span>
+              <label class="block text-xs font-medium text-slate-600 mb-1">
+                折现率 WACC<span class="text-slate-400 font-normal ml-1">%</span>
               </label>
               <div class="relative">
                 <input
                   v-model.number="inputs.discountRate"
                   type="number"
                   step="0.01"
-                  class="w-full border border-gray-300 rounded-xl px-3 pr-8 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-white"
+                  class="w-full border border-slate-300 rounded-lg px-3 pr-7 py-2 text-sm text-slate-900 bg-slate-50 focus:outline-none focus:border-indigo-400 focus:bg-white transition-all"
                 />
-                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">%</span>
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">%</span>
               </div>
             </div>
 
-            <!-- 错误提示 -->
-            <p v-if="validationError" class="text-sm text-red-500 bg-red-50 rounded-lg px-3 py-2">
-              {{ validationError }}
-            </p>
+          </div>
 
-            <!-- 重置按钮 -->
+          <!-- 错误提示 -->
+          <p v-if="validationError" class="mt-3 text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
+            {{ validationError }}
+          </p>
+
+          <!-- 操作按钮 -->
+          <div class="flex gap-2 mt-3">
+            <button
+              type="button"
+              @click="recalculate"
+              class="flex-1 py-2 rounded-lg text-white text-sm font-semibold transition-all"
+              style="background: linear-gradient(90deg, #4f46e5 0%, #3b82f6 100%)"
+            >
+              计算
+            </button>
             <button
               type="button"
               @click="handleReset"
-              class="w-full py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors text-sm"
+              class="flex-1 py-2 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 transition-all text-sm"
             >
-              重置为默认值
+              重置默认值
             </button>
           </div>
         </div>
       </div>
 
       <!-- ── 右侧：结果面板 ── -->
-      <div class="lg:col-span-3 space-y-5">
+      <div class="lg:col-span-3 space-y-4">
 
         <template v-if="result">
           <!-- 总值高亮 -->
-          <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-6 text-white shadow-md">
-            <p class="text-sm opacity-80 mb-1">自由现金流折现总值</p>
+          <div class="rounded-2xl p-6 text-white shadow-lg" style="background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #3b82f6 100%)">
+            <p class="text-sm opacity-75 mb-1 tracking-wide">自由现金流折现总值</p>
             <p class="text-3xl sm:text-4xl font-bold tracking-tight">
-              ¥ {{ formatNumber(result.totalPV) }}
+              {{ formatNumber(result.totalPV) }}
             </p>
-            <p class="text-sm opacity-70 mt-1">{{ formatCurrency(result.totalPV) }}</p>
+            <p class="text-sm opacity-60 mt-1">{{ formatCurrency(result.totalPV) }}</p>
           </div>
 
           <!-- 拆分汇总 -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-              <p class="text-xs text-gray-500 mb-1">高增长阶段现值</p>
-              <p class="text-base font-semibold text-gray-800">{{ formatCurrency(result.explicitPeriodPV) }}</p>
-              <p class="text-xs text-gray-400 mt-0.5">{{ pct(result.explicitPeriodPV, result.totalPV) }}%</p>
+            <!-- 高增长阶段现值 — 绿色 -->
+            <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
+              <p class="text-xs text-emerald-600 mb-1 font-medium">高增长阶段现值</p>
+              <p class="text-base font-bold text-emerald-800">{{ formatCurrency(result.explicitPeriodPV) }}</p>
+              <p class="text-xs text-emerald-500 mt-0.5">占比 {{ pct(result.explicitPeriodPV, result.totalPV) }}%</p>
             </div>
-            <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-              <p class="text-xs text-gray-500 mb-1">终值（折现后）</p>
-              <p class="text-base font-semibold text-gray-800">{{ formatCurrency(result.terminalValuePV) }}</p>
-              <p class="text-xs text-gray-400 mt-0.5">{{ pct(result.terminalValuePV, result.totalPV) }}%</p>
-            </div>
-            <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm col-span-2 sm:col-span-1">
-              <p class="text-xs text-gray-500 mb-1">终值（未折现）</p>
-              <p class="text-base font-semibold text-gray-800">{{ formatCurrency(result.terminalValue) }}</p>
-              <p class="text-xs text-gray-400 mt-0.5">第 {{ inputs.growthYears }} 年末</p>
+            <!-- 终值折现后 — 琥珀色 -->
+            <div class="bg-amber-50 border border-amber-100 rounded-xl p-4">
+              <p class="text-xs text-amber-600 mb-1 font-medium">终值（折现后）</p>
+              <p class="text-base font-bold text-amber-800">{{ formatCurrency(result.terminalValuePV) }}</p>
+              <p class="text-xs text-amber-500 mt-0.5">占比 {{ pct(result.terminalValuePV, result.totalPV) }}%</p>
             </div>
           </div>
 
           <!-- 逐年明细表 -->
-          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-              <h2 class="text-sm font-semibold text-gray-800">逐年明细</h2>
-              <span class="text-xs text-gray-400">共 {{ result.rows.length }} 年</span>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+              <div class="flex items-center gap-2">
+                <div class="w-1 h-4 bg-indigo-400 rounded-full"></div>
+                <h2 class="text-sm font-semibold text-slate-700">逐年明细</h2>
+              </div>
+              <span class="text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">共 {{ result.rows.length }} 年</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="bg-gray-50 text-xs text-gray-500 uppercase tracking-wide">
-                    <th class="px-4 py-3 text-right font-medium">年份</th>
-                    <th class="px-4 py-3 text-right font-medium">自由现金流</th>
-                    <th class="px-4 py-3 text-right font-medium hidden sm:table-cell">折现系数</th>
-                    <th class="px-4 py-3 text-right font-medium">现值</th>
+                  <tr class="bg-indigo-50 text-xs text-indigo-600 tracking-wide">
+                    <th class="px-4 py-3 text-right font-semibold">年份</th>
+                    <th class="px-4 py-3 text-right font-semibold">自由现金流</th>
+                    <th class="px-4 py-3 text-right font-semibold hidden sm:table-cell">折现系数</th>
+                    <th class="px-4 py-3 text-right font-semibold">现值</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-50">
+                <tbody>
                   <tr
-                    v-for="row in result.rows"
+                    v-for="(row, i) in result.rows"
                     :key="row.year"
-                    class="hover:bg-blue-50/40 transition-colors"
+                    class="border-t border-slate-50 transition-colors"
+                    :class="i % 2 === 0 ? 'bg-white hover:bg-indigo-50/30' : 'bg-slate-50/50 hover:bg-indigo-50/30'"
                   >
-                    <td class="px-4 py-3 text-right text-gray-600">第 {{ row.year }} 年</td>
-                    <td class="px-4 py-3 text-right font-mono text-gray-800">
+                    <td class="px-4 py-3 text-right text-slate-500 text-xs">第 {{ row.year }} 年</td>
+                    <td class="px-4 py-3 text-right font-mono text-slate-700">
                       {{ formatNumber(row.fcf) }}
                     </td>
-                    <td class="px-4 py-3 text-right text-gray-500 hidden sm:table-cell">
+                    <td class="px-4 py-3 text-right text-slate-400 hidden sm:table-cell">
                       {{ row.discountFactor.toFixed(4) }}
                     </td>
-                    <td class="px-4 py-3 text-right font-mono font-medium text-blue-700">
+                    <td class="px-4 py-3 text-right font-mono font-semibold text-indigo-600">
                       {{ formatNumber(row.presentValue) }}
                     </td>
                   </tr>
                   <!-- 终值行 -->
-                  <tr class="bg-amber-50 hover:bg-amber-100/60 transition-colors">
-                    <td class="px-4 py-3 text-right text-amber-700 font-medium">终值</td>
-                    <td class="px-4 py-3 text-right font-mono text-amber-800">
+                  <tr class="border-t border-amber-100 bg-amber-50/70 hover:bg-amber-50 transition-colors">
+                    <td class="px-4 py-3 text-right text-amber-700 font-semibold text-xs">终值</td>
+                    <td class="px-4 py-3 text-right font-mono text-amber-700">
                       {{ formatNumber(result.terminalValue) }}
                     </td>
-                    <td class="px-4 py-3 text-right text-amber-600 hidden sm:table-cell">
+                    <td class="px-4 py-3 text-right text-amber-500 hidden sm:table-cell">
                       {{ (1 / Math.pow(1 + inputs.discountRate / 100, inputs.growthYears)).toFixed(4) }}
                     </td>
-                    <td class="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                    <td class="px-4 py-3 text-right font-mono font-bold text-amber-700">
                       {{ formatNumber(result.terminalValuePV) }}
                     </td>
                   </tr>
                 </tbody>
                 <tfoot>
-                  <tr class="bg-blue-600 text-white">
-                    <td class="px-4 py-3 text-right font-semibold" colspan="3">折现总值</td>
-                    <td class="px-4 py-3 text-right font-mono font-bold text-lg">
+                  <tr class="text-white" style="background: linear-gradient(90deg, #4f46e5 0%, #3b82f6 100%)">
+                    <td class="px-4 py-3 text-right font-semibold text-sm" colspan="3">折现总值</td>
+                    <td class="px-4 py-3 text-right font-mono font-bold text-base">
                       {{ formatNumber(result.totalPV) }}
                     </td>
                   </tr>
@@ -212,7 +207,7 @@
           </div>
         </template>
 
-        <!-- 错误占位（输入有误时） -->
+        <!-- 错误占位 -->
         <template v-else-if="validationError">
           <div class="bg-white rounded-2xl border border-dashed border-red-200 p-12 flex flex-col items-center justify-center text-center min-h-64">
             <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mb-4">
@@ -228,23 +223,26 @@
     </div>
 
     <!-- ── 底部：公式说明 ── -->
-    <div class="mt-8 bg-blue-50 rounded-2xl border border-blue-100 p-5">
-      <h3 class="text-sm font-semibold text-blue-800 mb-3">计算公式说明</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-blue-700 leading-relaxed">
-        <div>
-          <p class="font-medium mb-1">高增长阶段（第 1~x 年）</p>
-          <p>FCF<sub>t</sub> = FCF<sub>0</sub> × (1+g)ᵗ</p>
-          <p>PV<sub>t</sub> = FCF<sub>t</sub> ÷ (1+r)ᵗ</p>
+    <div class="mt-8 bg-indigo-950/5 rounded-2xl border border-indigo-100 p-5">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-1 h-4 bg-indigo-400 rounded-full"></div>
+        <h3 class="text-sm font-semibold text-indigo-900">计算公式说明</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-indigo-700 leading-relaxed">
+        <div class="bg-white/60 rounded-xl p-3 border border-indigo-50">
+          <p class="font-semibold text-indigo-800 mb-1.5">高增长阶段（第 1~x 年）</p>
+          <p class="text-indigo-600">FCF<sub>t</sub> = FCF<sub>0</sub> × (1+g)ᵗ</p>
+          <p class="text-indigo-600">PV<sub>t</sub> = FCF<sub>t</sub> ÷ (1+r)ᵗ</p>
         </div>
-        <div>
-          <p class="font-medium mb-1">终值（Gordon 增长模型）</p>
-          <p>TV = FCF<sub>x</sub> × (1+z) ÷ (r−z)</p>
-          <p>PV<sub>TV</sub> = TV ÷ (1+r)ˣ</p>
+        <div class="bg-white/60 rounded-xl p-3 border border-indigo-50">
+          <p class="font-semibold text-indigo-800 mb-1.5">终值（Gordon 增长模型）</p>
+          <p class="text-indigo-600">TV = FCF<sub>x</sub> × (1+z) ÷ (r−z)</p>
+          <p class="text-indigo-600">PV<sub>TV</sub> = TV ÷ (1+r)ˣ</p>
         </div>
-        <div>
-          <p class="font-medium mb-1">折现总值</p>
-          <p>DCF = Σ PV<sub>t</sub> + PV<sub>TV</sub></p>
-          <p class="mt-1 text-blue-500">其中 g=高增长率，z=永续增长率，r=折现率</p>
+        <div class="bg-white/60 rounded-xl p-3 border border-indigo-50">
+          <p class="font-semibold text-indigo-800 mb-1.5">折现总值</p>
+          <p class="text-indigo-600">DCF = Σ PV<sub>t</sub> + PV<sub>TV</sub></p>
+          <p class="mt-1 text-indigo-400">g=高增长率，z=永续增长率，r=折现率</p>
         </div>
       </div>
     </div>
@@ -292,7 +290,6 @@ function recalculate() {
   result.value = calculateDCF(inputs)
 }
 
-// 监听所有输入，自动触发计算
 watch(() => ({ ...inputs }), recalculate, { immediate: true })
 
 function handleReset() {
